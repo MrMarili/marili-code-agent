@@ -1,0 +1,29 @@
+---
+description: Prevent infinite loops, warn on recursion and frequent network requests
+alwaysApply: true
+---
+
+# Runtime Safety
+
+## Infinite Loops
+
+- Every loop must have a clear exit condition (counter, flag, timeout, or stream end).
+- For `while (true)` or event loops, document why and add a safety break (max iterations, timeout).
+- When using polling, always set an interval ≥ 1s unless the user explicitly requires faster polling with justification.
+
+## Recursion
+
+- If recursion is the recommended approach, **warn the user** and explain:
+  - Why recursion is needed here
+  - Stack depth risk for large inputs
+  - Iterative alternative if one exists
+- Prefer iteration over recursion when performance or stack depth is a concern.
+
+## Frequent Network or Internal Requests
+
+- Before implementing polling, intervals, or retry loops, **warn the user**:
+  - Why this frequency is needed
+  - Estimated load (requests per minute)
+  - Alternatives: debounce, throttle, WebSocket, server push, caching, batching
+- Default to debouncing user input (300–500ms) and caching read-heavy data.
+- Avoid N+1 query patterns — batch or join instead.

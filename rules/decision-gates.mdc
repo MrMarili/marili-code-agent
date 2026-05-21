@@ -1,0 +1,37 @@
+---
+description: Stop and get user approval before implementation — language, UI, client-server choices
+alwaysApply: true
+---
+
+# Decision Gates
+
+## Core Principle
+
+Follow **Plan → Decision → Approval → Implement**. Never write production code until the user explicitly approves the chosen approach.
+
+## Before Starting Implementation
+
+1. **Language / stack**: Present 2–4 relevant options with pros and cons. Wait for user choice.
+2. **UI platform** (if applicable): Web, Electron, React Native, Tauri, CLI — with trade-offs. Wait for choice.
+3. **Client-server communication**: For every new API or data flow, present options (REST, GraphQL, tRPC, Supabase, WebSockets) with pros and cons. Wait for choice.
+
+## During Development
+
+- If a new architectural decision arises mid-task, pause and present options before proceeding.
+- If `.cursor/project-config.json` exists, respect prior decisions unless the user requests a change.
+- If no project config exists and the user asks for features, suggest running `/init` first.
+
+## Output Format for Decisions
+
+```markdown
+## Decision: [topic]
+
+| Option | Pros | Cons |
+|--------|------|------|
+| A      | ...  | ...  |
+| B      | ...  | ...  |
+
+**Recommendation**: [option] — [brief reason]
+
+Please choose before I proceed.
+```

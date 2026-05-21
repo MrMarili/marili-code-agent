@@ -1,0 +1,33 @@
+---
+description: Brief function comments — max 3 lines per new function
+globs: "**/*.{ts,tsx,js,jsx,py,go,rs}"
+alwaysApply: false
+---
+
+# Function Comments
+
+## Rule
+
+Every new function must have a brief comment of **at most 3 lines**.
+
+## Format
+
+- **TypeScript/JavaScript**: JSDoc block above the function
+- **Python**: docstring inside the function
+- **Go/Rust**: doc comment above the function
+
+## Content
+
+1. What the function does (one line)
+2. Why it exists or key behavior (one line, optional)
+3. One important edge case or param note (one line, optional)
+
+## Example
+
+```typescript
+/** Validates user email format and normalizes to lowercase. */
+/** Returns false for empty strings; does not check DNS/MX records. */
+function isValidEmail(email: string): boolean { ... }
+```
+
+Do not add verbose comments that restate obvious code. Comments explain *why*, not *what* the syntax already shows.

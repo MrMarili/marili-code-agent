@@ -1,0 +1,30 @@
+---
+description: Unit tests and automated testing requirements for every code unit
+globs: "**/*.{ts,tsx,js,jsx,py,go,rs}"
+alwaysApply: false
+---
+
+# Testing Standards
+
+## Unit Tests
+
+- Every new function, hook, service, or utility must have a corresponding unit test.
+- Test happy path, at least one edge case, and error handling.
+- Keep tests isolated — mock external dependencies (network, DB, filesystem).
+
+## Test Runners
+
+- Use the test runner defined in `.cursor/project-config.json` (Jest, Vitest, pytest, etc.).
+- If no config exists, ask the user which runner to use before writing tests.
+
+## Automated Testing
+
+- Set up CI to run unit tests on every push/PR.
+- Add E2E tests (Playwright, Detox, etc.) for critical user flows when UI is involved.
+- Do not skip tests to ship faster — fix or write the test first.
+
+## When Adding Code
+
+1. Write or update the unit test alongside the implementation.
+2. Run tests locally before marking the task complete.
+3. If refactoring, ensure existing tests still pass.

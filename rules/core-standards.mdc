@@ -1,0 +1,32 @@
+---
+description: Core coding standards — security, maintainability, component separation, DRY
+alwaysApply: true
+---
+
+# Core Standards
+
+## Security
+
+- Validate and sanitize all external input (API params, form data, env vars).
+- Never hardcode secrets, API keys, or credentials — use env vars or secret managers.
+- Apply least-privilege: RLS on Supabase, scoped tokens, no overly permissive CORS.
+- Hash passwords with bcrypt/argon2; never store plaintext passwords.
+
+## Component Separation
+
+- Single Responsibility: one concern per file/function/component.
+- Separate UI components from business logic (hooks, services, utils).
+- Keep files small and focused; extract when a file exceeds ~200 lines.
+- Use clear, descriptive names for files, functions, and variables.
+
+## Readability and Maintainability
+
+- Prefer explicit code over clever one-liners.
+- Use consistent naming conventions matching the project stack.
+- Handle errors explicitly; never swallow exceptions silently.
+
+## No Code Duplication (DRY)
+
+- Before writing new code, search the codebase for existing utilities, hooks, or components.
+- Reuse and extend existing modules rather than copying logic.
+- If duplication is unavoidable, extract a shared utility immediately.

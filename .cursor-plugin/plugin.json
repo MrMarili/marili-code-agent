@@ -1,0 +1,14 @@
+{
+  "name": "marili-code-agent",
+  "description": "Development agent with decision gates, testing, security, and /init project workflow",
+  "version": "1.0.0",
+  "author": {
+    "name": "Marili"
+  },
+  "keywords": [
+    "development",
+    "testing",
+    "security",
+    "project-init"
+  ]
+}
