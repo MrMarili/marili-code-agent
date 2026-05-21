@@ -50,12 +50,32 @@ chmod +x scripts/link-to-project.sh
 ./scripts/link-to-project.sh /path/to/your/project
 ```
 
-## פרסום ל-GitHub (שלב 2)
+## התקנה מ-GitHub
 
-1. צור repo חדש (למשל `marili-code-agent`)
-2. העתק את תוכן הפלאגין ל-repo
-3. Push ל-GitHub
-4. בפרויקט חדש: **Settings → Rules/Skills/Agents → Add from GitHub** + URL
+```
+https://github.com/MrMarili/marili-code-agent
+```
+
+### אופציה A — Add from GitHub (מומלץ)
+
+1. פתח **Cursor Settings → Rules / Skills / Agents**
+2. לחץ **Add new → Add from GitHub**
+3. הדבק: `https://github.com/MrMarili/marili-code-agent`
+4. Reload Cursor
+
+### אופציה B — Clone + symlink מקומי
+
+```bash
+git clone https://github.com/MrMarili/marili-code-agent.git
+ln -sf "$(pwd)/marili-code-agent" ~/.cursor/plugins/local/marili-code-agent
+```
+
+### אופציה C — קישור rules לפרויקט ספציפי
+
+```bash
+git clone https://github.com/MrMarili/marili-code-agent.git
+./marili-code-agent/scripts/link-to-project.sh /path/to/your/project
+```
 
 ## מבנה קבצים
 
